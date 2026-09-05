@@ -1,0 +1,6 @@
+Source: the kernel conformance vector
+`test/vectors/cas/derived-object-resolves`. The one class of object that
+legitimately has no CasObject admission (§5): bytes the kernel wrote inside
+an admission. It resolves, its manifest entry records derived: true beside a
+null casObjectEvent, and the export lists it under derivedObjects so a
+verifier does not read the null as a gap.

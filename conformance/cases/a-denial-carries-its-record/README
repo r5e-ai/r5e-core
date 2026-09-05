@@ -1,0 +1,8 @@
+Source: the kernel conformance vector
+`test/vectors/derived/a-denial-carries-its-record`. A refused decision's
+evaluation record is evidence of the refusal, so the key is copied onto a
+denial's payload too, and replay registers it from there. The asymmetry §5
+does draw is elsewhere — an *admitted spec's* inline citations count and a
+denial's do not, because a denial stored no spec — and it has nothing to say
+about bytes the engine itself wrote: those exist because the act happened,
+and the act is on the chain whatever it decided.

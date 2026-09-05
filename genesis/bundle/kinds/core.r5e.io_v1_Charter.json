@@ -1,0 +1,46 @@
+{
+  "epistemicScope": {
+    "claims": [
+      "this content is the charter text the recorded actor admitted at this version, at the recorded position on the chain",
+      "the signing statement travels with the charter whose signature it scopes"
+    ],
+    "doesNotClaim": [
+      "finality -- principle 4 governs supersession, in public, never silently",
+      "soundness of the principles themselves -- a signature proves who stood behind the words and when, never that the words are right"
+    ]
+  },
+  "group": "core.r5e.io",
+  "kind": "Charter",
+  "predicates": [],
+  "schema": {
+    "properties": {
+      "content": {
+        "type": "string"
+      },
+      "signingStatement": {
+        "type": "string"
+      },
+      "sourceFile": {
+        "type": "string"
+      },
+      "sourceSha256": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "version",
+      "content",
+      "signingStatement"
+    ]
+  },
+  "scopeDefaulted": false,
+  "substrate": "resource",
+  "version": "v1"
+}

@@ -1,0 +1,35 @@
+{
+  "description": "An event Kind whose admissions other vectors cite.",
+  "epistemicScope": {
+    "claims": [
+      "signed by author",
+      "matches schema"
+    ],
+    "doesNotClaim": [
+      "anything else"
+    ]
+  },
+  "group": "vectors.r5e.io",
+  "kind": "Anchor",
+  "naming": {
+    "mode": "content"
+  },
+  "predicates": [],
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "note": {
+        "type": "string"
+      },
+      "tag": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "tag"
+    ]
+  },
+  "scopeDefaulted": true,
+  "substrate": "event",
+  "version": "v1alpha1"
+}

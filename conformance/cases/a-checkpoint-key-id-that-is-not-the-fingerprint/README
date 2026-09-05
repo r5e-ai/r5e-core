@@ -1,0 +1,4 @@
+The signature verifies against the bundled key, and the envelope names a
+different key as its signer. Nothing is proven wrong about the log; what is
+wrong is that the bundle does not honestly identify the key its own head was
+signed with, and a reader who pins by key id would be pinning the wrong one.

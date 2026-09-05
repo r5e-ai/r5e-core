@@ -1,0 +1,5 @@
+The bootstrap chain with its `manifest.json` removed. Everything the chain can
+say for itself is still said — the hashes, the payloads, the claims, the Kinds —
+and the one thing that needed the manifest is reported: nothing attests the
+head. It is the case that fixes what a verifier does when the file it reads the
+checkpoint, the signing key and the derived-object list out of is simply absent.

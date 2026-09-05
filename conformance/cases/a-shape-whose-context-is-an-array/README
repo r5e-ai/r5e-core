@@ -1,0 +1,6 @@
+The other half of §4.6.4's reading, and the reason it has to be written down: a
+`context` that is an **array** contributes no path slots, so the same retired
+field sitting in one is **not** a `stale-shape` finding. That is not a judgement
+about arrays — it is that §8's grammar gives `context` object values, and a
+verifier reports what the grammar names rather than what a substring search
+finds. Read this case beside `a-shape-citing-the-retired-field-in-its-context`.

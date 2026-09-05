@@ -1,0 +1,6 @@
+Source: the kernel conformance vector
+`test/vectors/sameAnchor/supersedes-the-current-head`. sameAnchor: same
+anchor, same actor, and the target is the head over admitted events for that
+anchor. The observed head is recorded on the manifest entry, and §7's record
+re-checks it under the append lock; here nothing moves in between, so the
+head that resolve saw is the head that committed.

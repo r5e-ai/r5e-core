@@ -1,0 +1,5 @@
+The manifest's plain copy of the checkpoint claim says one thing and the
+DSSE-signed copy says another. Both are in the bundle, and the signed bytes are
+authoritative — so the report reports the disagreement and then goes on to
+check the *signed* claim, which is intact. A verifier that read the plain copy
+would be reading the half nobody signed.

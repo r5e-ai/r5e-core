@@ -1,0 +1,46 @@
+{
+  "description": "An event that may supersede an earlier one anchored on the same thing.",
+  "epistemicScope": {
+    "claims": [
+      "signed by author",
+      "matches schema"
+    ],
+    "doesNotClaim": [
+      "anything else"
+    ]
+  },
+  "group": "vectors.r5e.io",
+  "kind": "Reply",
+  "naming": {
+    "mode": "content"
+  },
+  "predicates": [],
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "anchor": {
+        "ref": {
+          "kind": "vectors.r5e.io/v1alpha1/Target"
+        },
+        "type": "ref"
+      },
+      "body": {
+        "type": "string"
+      },
+      "supersedes": {
+        "ref": {
+          "event": "vectors.r5e.io/v1alpha1/Reply",
+          "outcome": "admitted",
+          "sameAnchor": "anchor"
+        },
+        "type": "ref"
+      }
+    },
+    "required": [
+      "anchor"
+    ]
+  },
+  "scopeDefaulted": true,
+  "substrate": "event",
+  "version": "v1alpha1"
+}

@@ -1,0 +1,6 @@
+The same in-place rewrite as `a-tampered-signature-is-a-signature-finding`, on a
+different field. It is here twice because the distinction it draws is easy to
+lose: bytes at the right path are not the payload, and reading them anyway would
+let anyone edit a payload in place and still be answered about its contents,
+which is the opposite of what a content address is for. The projection finding
+this case is named after is reached by `a-forging-node-rewrites-the-recorded-nonce`.

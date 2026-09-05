@@ -1,0 +1,43 @@
+{
+  "description": "The deployment's own declaration of what it is: a house (its own agents, its own fence) or a commons (a system governing people's participation in the world). Admitted once, by the node key, never superseded; printed beside the identities line on every verifier run, where the reader's own posture — not this declaration — decides whether badge-only persons are a finding.",
+  "epistemicScope": {
+    "claims": [
+      "the node key declared, at the recorded position, whether this deployment governs people's participation in the world"
+    ],
+    "doesNotClaim": [
+      "that the declaration is true — the identities line printed beside it is the evidence, and the reader's posture decides what it means"
+    ]
+  },
+  "group": "core.r5e.io",
+  "kind": "Deployment",
+  "naming": {
+    "admitBy": "nodeKey",
+    "mode": "literal",
+    "readmitBy": "none",
+    "value": "deployment"
+  },
+  "predicates": [],
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "commons": {
+        "type": "boolean"
+      },
+      "declaredBy": {
+        "matchesSigner": 1,
+        "pattern": "key:ed25519:sha256:[0-9a-f]{64}",
+        "type": "string"
+      },
+      "statement": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "commons",
+      "declaredBy"
+    ]
+  },
+  "scopeDefaulted": false,
+  "substrate": "resource",
+  "version": "v1"
+}

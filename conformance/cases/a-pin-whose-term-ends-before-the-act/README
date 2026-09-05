@@ -1,0 +1,6 @@
+The same pin, on the same bundle, with a term that ends before the act. Nothing
+resolves to a pinned root, and the report says so — the chain and its root are
+unchanged, and what moved is the reader's own statement about which keys mean
+something to them **and when**. Note that the checkpoint-key line still reads
+"pinned": that line asks only whether the reader has named the key at all, which
+is a different question from whether the pin admits a given act.

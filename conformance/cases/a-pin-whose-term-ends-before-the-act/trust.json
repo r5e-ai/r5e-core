@@ -1,0 +1,8 @@
+[
+  {
+    "key": "key:ed25519:sha256:d8d398264bc12521062c4b88d20d16ce868f22ab6ddd875aeb88ce2dcf4979cf",
+    "label": "the node",
+    "notAfter": "2026-09-02T21:17:05Z",
+    "notBefore": "2026-09-02T20:17:05Z"
+  }
+]

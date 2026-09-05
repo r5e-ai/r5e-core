@@ -1,0 +1,7 @@
+A bundle whose payload was rewritten **in place** — the new bytes written over
+the old file, at the address the chain still names. Under spec/07 §1.6 that
+payload is not the payload the chain names at all: it does not hash to its
+address, so it is absent for every check but §4.4, which reports it. The
+finding is a payload-integrity gap and not a `signature:` one, and that is the
+point of the case. For the edit that a producer who can re-hash and re-sign
+would make, see `a-forging-node-flips-a-signature`.

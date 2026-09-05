@@ -1,0 +1,6 @@
+Source: the kernel conformance vector
+`test/vectors/identity/verifier/a-trust-file-schema-is-closed`. §9: the
+trust file's schema is closed — `key`, and optionally `label`, `kinds`,
+`notBefore`, `notAfter`. A reader who wrote a key nobody implemented
+believes something the tool does not do, and is told so rather than having
+it ignored.

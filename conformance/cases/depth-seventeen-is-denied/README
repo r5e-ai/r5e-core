@@ -1,0 +1,4 @@
+Source: the kernel conformance vector
+`test/vectors/identity/issuance/depth-seventeen-is-denied`. §5: and the
+seventeenth is not. A cap nobody can reach is not a cap; this is the vector
+that reaches it.

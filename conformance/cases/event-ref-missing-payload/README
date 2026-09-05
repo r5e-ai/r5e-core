@@ -1,0 +1,4 @@
+Source: the kernel conformance vector
+`test/vectors/resolve/event-ref-missing-payload`. The event is on the chain
+and its payload is gone: what it admitted cannot be established, so the
+citation is refused rather than assumed.

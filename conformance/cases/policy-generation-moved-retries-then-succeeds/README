@@ -1,0 +1,9 @@
+Source: the kernel conformance vector
+`test/vectors/commit/policy-generation-moved-retries-then-succeeds`. §7, the
+policy half. The engine reads Bundle/active and reports the generation it
+read it at; between authorize and record another actor supersedes the
+bundle. The re-check under the append lock sees the generation move, nothing
+is appended, and the admission re-runs from resolve. The second pass asks
+the policy again — which is the point: the decision that lands is the
+decision the current bundle produced. Two record attempts, and the receipt's
+policy block cites the new generation, not the one the first pass read.

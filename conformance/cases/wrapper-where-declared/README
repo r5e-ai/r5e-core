@@ -1,0 +1,3 @@
+Source: the kernel conformance vector
+`test/vectors/ref/wrapper-where-declared`. A ref value where the declaration
+says so, resolving to an admitted instance.

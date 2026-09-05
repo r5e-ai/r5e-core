@@ -1,0 +1,2 @@
+`--posture maybe`. Unusable input: the run is refused before any check,
+nothing is printed to standard output, and the exit status is 2.

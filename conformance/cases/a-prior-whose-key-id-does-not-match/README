@@ -1,0 +1,6 @@
+A prior export whose envelope names a `keyid` that is not the fingerprint of the
+key it is bundled with. The signature still verifies — a DSSE `keyid` is a label,
+and the verification uses the bundled key — so the consistency proof is still
+worth making, and it is made. What changes is one clause of the `consistency:`
+line, which carries a WARNING instead of the usual note: the prior bundle does
+not honestly identify the key its own checkpoint was signed with.

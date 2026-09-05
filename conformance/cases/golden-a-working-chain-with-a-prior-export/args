@@ -1,0 +1,6 @@
+--posture
+house
+--trust-file
+%case%/trust.json
+--prior
+%case%/prior

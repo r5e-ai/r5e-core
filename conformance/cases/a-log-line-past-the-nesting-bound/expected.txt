@@ -1,0 +1,30 @@
+r5e verifier -- bundle: <bundle>
+
+checked:
+  chain: BROKEN -- 1 events read, 3 integrity failure(s)
+  payloads: 0/1 event payloads present in bundle CAS and matching their address
+  claims: 0 admissions, 0 denials, by 0 actor(s) () -- actor identity is a recorded fingerprint, NOT a verified signature
+  signatures: 0 of 0 admissions signed and verified with the keys on their payloads; 0 legacy unsigned
+  endorsements: 0 chains cited across 0 admissions; 0 resolved to a pinned root; 0 cut
+  identities: 0 keys with self profiles; 0 keys acting under badges; 0 keys acting only under badges with no self profile; badge-only keys by declared kind: person 0, agent 0, org 0, instrument 0, service 0, mixed 0; deployment declaration: none; reader posture: not stated
+  refs: no typed refs recorded on this chain
+
+epistemic scope of Kinds involved:
+  no KindDefinitions present in bundle
+
+findings:
+  gap: payload (absent) for event seq  is missing from the bundle (or does not hash to its address) -- that event's content cannot be examined
+  no readable manifest.json -- checkpoint not checkable
+  tamper: event seq nil -- prev does not link to preceding event hash
+  tamper: event seq nil -- recorded hash (absent) != recomputed sha256:3a7f42683faf... (event bytes were altered after recording)
+  tamper: event seq nil -- seq not contiguous (expected 1)
+
+not checked (state this wherever the output is quoted):
+  key-to-identity binding: the checkpoint key is self-declared -- no endorsement chain ties it to a person, office, or deployment (spec/03)
+  the policy decision itself: a recorded decision is never re-derived -- this verifier runs no policy engine; it establishes that the policy object a receipt cites is present and unaltered, not that evaluating it would yield the recorded outcome
+  endorsement and badge terms are compared against timestamps this deployment wrote; sequence order is proven, wall-clock validity is not
+  kernel-assigned instance names (content and server naming) are not re-derived from the signed target, which carries no name for them
+  equivocation/split-view: consistency is proven only between the checkpoints presented to this run; detecting a forked log served to different audiences requires independent witnesses gossiping STHs
+  completeness attestations (none present; absence of events from the world is never provable)
+  consistency with an earlier checkpoint: no prior export presented (pass --prior PATH_TO_EARLIER_BUNDLE)
+

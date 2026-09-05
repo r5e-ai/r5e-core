@@ -1,0 +1,5 @@
+/verifier/_build/
+/verifier/deps/
+/verifier/recurse_verify
+/.r5e/
+.DS_Store

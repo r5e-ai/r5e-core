@@ -1,0 +1,27 @@
+A recorded envelope carrying a small-order public key — the identity point,
+`0x01` then 31 zero bytes, the second row of libsodium's blacklist — together
+with a signature that **verifies**: R is the base point and S is 1, so the
+verification equation `[S]B = R + [h]A` holds for *every* message, because
+`[h]A` is the identity whatever `h` is. Nothing about the message was needed
+to make it, which is the whole point.
+
+This is the case that makes §2.4's pre-checks observable. A verifier that
+skips them and hands the key and signature straight to its ed25519 library
+gets `true` back — checked against OpenSSL through Erlang's `:crypto`, which
+accepts it — and prints `10 of 10 admissions signed and verified` with no
+finding at all. The reference refuses the encoding before any curve
+arithmetic, and the report says only that the signature does not verify: the
+profile deliberately makes a refused encoding indistinguishable from a bad
+signature, because neither is a valid signature.
+
+Read it beside `a-recorded-key-that-is-not-canonical` (y ≥ p) and
+`a-recorded-signature-whose-scalar-is-the-group-order` (S ≥ L), which pin that
+those two pre-checks are *made* but cannot be given an accepting signature:
+OpenSSL rejects `S ≥ L` on its own, and a non-canonical `y` encodes a point
+whose private key nobody can produce. Debt #51 carries that.
+
+The fixture now derives its signer key id from these exact key bytes and
+binds the recorded and signed actor to that id. Its former node-key label
+would otherwise fail the key-id check before reaching the curve profile.
+The log and checkpoint were rebuilt using the public golden test key; see
+conformance/build/release_safety.exs.

@@ -1,0 +1,5 @@
+One bit of the checkpoint's own signature flipped. The chain is untouched and
+verifies with itself; what is gone is the attestation over its head. The report
+names the reason it failed — `signature_mismatch` — because "the key is not in
+the bundle", "the envelope is malformed" and "the signature is wrong" are three
+different things a reader acts on differently.

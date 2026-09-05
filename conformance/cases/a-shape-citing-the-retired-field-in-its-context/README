@@ -1,0 +1,7 @@
+The retired envelope field moved out of `resourceId` and into the shape's
+`context`. §4.6.4 reads `context` as an **object whose values are objects**, and
+takes each value's `path`; this case is what fixes that reading, because a
+verifier that only looked at the three top-level slots would print no
+`stale-shape` here. The bundle is a forging node's (re-addressed, relinked,
+re-signed), so the spec it now carries is not the spec that was signed and the
+projection invariant says so alongside.

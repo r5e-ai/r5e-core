@@ -1,0 +1,43 @@
+{
+  "description": "Cites raw bytes, once plainly and once as a public record.",
+  "epistemicScope": {
+    "claims": [
+      "signed by author",
+      "matches schema"
+    ],
+    "doesNotClaim": [
+      "anything else"
+    ]
+  },
+  "group": "vectors.r5e.io",
+  "kind": "Cites",
+  "naming": {
+    "mode": "caller"
+  },
+  "predicates": [],
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "archived": {
+        "ref": {
+          "bytes": true,
+          "retention": "public-record"
+        },
+        "type": "ref"
+      },
+      "blob": {
+        "ref": {
+          "bytes": true
+        },
+        "type": "ref"
+      },
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "scopeDefaulted": true,
+  "substrate": "resource",
+  "version": "v1alpha1"
+}

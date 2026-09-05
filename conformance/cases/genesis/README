@@ -1,0 +1,26 @@
+The r5e genesis bundle, copied out of `../genesis/bundle` and never
+modified: the charter's own admission, three events, admitted before spec
+011 existed. It verifies with no findings. The expected output here is the
+**current** verifier's, which is not the same text as
+`../genesis/genesis-verification.real.txt` — that file is the output at
+genesis time under the verifier that existed then, is a record rather than a
+fixture, and is never regenerated. The r5e-core README lists the lines the
+two differ by.
+
+Re-recorded 2026-09-05 (RC fix pass 1). The first legacy not-checked line
+used to read `admissions are not yet signed: this bundle carries payloads
+admitted before spec 011, and nothing about those acts is proven by
+signature`. That asserted a provenance no run can check: `U` counts the
+absence of the `identity` member and nothing else (spec/07 §5), so a payload
+admitted before signatures existed and one whose `identity` a producer
+deleted are the same observation to this verifier — and a producer who
+stripped the member from a re-signed admission was handed a report that
+explained the absence away for them. The line now states the absence and
+carries the clause the denial disclosure already had (§4.6.1a): absence does
+not establish whether these records predate signatures or omitted them. The
+old text was wrong about what the run had established, not about this
+bundle; findings, counts and exit status are unchanged. On this bundle the
+old claim happens to be true — genesis is dated and the record beside it
+says so — which is why the wording lasted this long, and why it had to go:
+the verifier was printing a fact it had not checked, on the one bundle a
+reader is most likely to take on trust.

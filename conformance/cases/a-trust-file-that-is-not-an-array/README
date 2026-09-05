@@ -1,0 +1,3 @@
+Unusable input (exit 2): a trust file holding one pin instead of a list of them. The schema is a list, and a reader who wrote an object meant something the tool would have to guess at. The refusal is decided before the bundle is
+opened, which is why this case ships a bundle directory that is not a bundle —
+a case that shipped a real one would be saying the opposite.

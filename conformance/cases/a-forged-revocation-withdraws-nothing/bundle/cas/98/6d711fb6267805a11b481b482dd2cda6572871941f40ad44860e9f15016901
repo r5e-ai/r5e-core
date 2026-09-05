@@ -1,0 +1,1 @@
+{"actor":{"id":"key:ed25519:sha256:9e5fde84cd0a6edfc5354587a5c3d338eec3f13dd53f2eeb586edcaeaa84d33f"},"identity":"signed","outcome":"admitted","resolvedRefs":[],"scopeDefaulted":false,"spec":{"revokes":{"$ref":"event:sha256:4c6eb4e0cddbf9c268f2bc33ae14a2caffd9d69f5bb685df6d0a2f7d3519df2e"}},"target":{"group":"core.r5e.io","kind":"Revocation","name":"injected","version":"v1"}}

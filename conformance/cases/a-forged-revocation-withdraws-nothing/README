@@ -1,0 +1,11 @@
+Source: the kernel conformance vector
+`test/vectors/identity/verifier/a-forged-revocation-withdraws-nothing`.
+Contract §5 clause 3 and §9: a Revocation by a key that is neither the
+target's actor of record nor a key that actor succeeded withdraws
+**nothing**. The kernel refuses one at `resolve: sameActor`, so the only way
+a bundle carries one is that somebody appended it — which this vector does,
+unauthenticated, straight onto the exported log. The verifier reports
+`revocation-actor` and the chain stays effective: `0 cut`. Reporting it
+rather than acting on it is the point. As a verifier case, an
+unauthenticated event was appended to the exported log with a valid hash
+link, which is what a hostile assembler can do and no kernel would.

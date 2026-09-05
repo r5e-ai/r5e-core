@@ -1,0 +1,7 @@
+A **forging node** again: the recorded `nonce` was replaced with another and
+everything re-addressed, relinked and re-signed. The signature still verifies —
+it covers the request, and the request was not touched — so the only thing wrong
+is that the record no longer says what the signed request says. That is §1's
+projection invariant, and this is the case that reaches a `projection:` finding
+and nothing else. Without it a signature would prove only that a key signed
+*some* bytes.

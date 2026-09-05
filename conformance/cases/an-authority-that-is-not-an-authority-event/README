@@ -1,0 +1,9 @@
+A bundle somebody rebuilt: two admissions' `authority` was rewritten to
+cite the chain's first event — the meta-Kind's own admission, which is an
+admission and emphatically not an Endorsement or a Badge — and the chain
+was relinked so its hashes agree with each other again. It is the only
+case in the kit where the walk is *cut*, so it is what fixes the
+`endorsements:` line's `X cut (first at seq n by <ref>)` tail, clause 2
+of the walk, and the `authority-ineffective` code. The projection
+invariant catches the rewrite in the same run, because the signature over
+the original request is still on the payload and still verifies.

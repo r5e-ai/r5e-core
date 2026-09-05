@@ -1,0 +1,1 @@
+recurse_verify: trust file <case>/trust.json must be an array of pins

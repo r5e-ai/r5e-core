@@ -1,0 +1,4 @@
+Source: the kernel conformance vector
+`test/vectors/derivedFrom/envelope-is-carried`. §1: derivedFrom is an
+envelope field — never an input to naming or specAddress. §5/C8: it is also
+a bytes citation, so it is backed by a CasObject admission like any other.

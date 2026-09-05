@@ -1,0 +1,5 @@
+A bundle somebody rebuilt: a payload's `actor` is a string where every check
+reads an object, and the chain was relinked around it so the hashes still
+agree with each other. Reading through a non-object answers 'nothing
+recorded' (§2.6), so the run completes and the signed checkpoint — which the
+rebuilder could not forge — is what catches it.

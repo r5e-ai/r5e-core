@@ -1,0 +1,6 @@
+The ten events a kernel writes before any caller arrives (spec/06 §10),
+exported and verified. It is one of the three chains whose whole report is
+frozen and reviewed line by line on the producing side, so a candidate that
+matches it here matches a report a human has read. Everything is at its
+floor: no refs, no raw objects, no authority cited, ten signed admissions by
+one key.

@@ -1,0 +1,6 @@
+A signed tree head whose `treeSize` is a float, re-signed so that the signature
+is good and only the claim is wrong. It fixes the other half of §2.6: a value
+**interpolated** into a sentence rather than quoted into one uses `text/1`, and
+`text/1` falls back to the same bit-pattern spelling. It also fixes that the
+manifest's own copy of the claim and the signed copy are compared, since both
+carry the same float here and the report turns on the signed one.

@@ -1,0 +1,5 @@
+A `log.jsonl` and nothing else, and the log is empty. It is the floor of the
+report: a chain of zero events is intact, no payload is missing, nobody acted
+(`by 0 actor(s) ()`), no Kind is present, and the manifest that would attest the
+head is not there. Four line templates that no chain a kernel wrote can produce,
+in one directory of one empty file.

@@ -1,0 +1,46 @@
+{
+  "description": "A stand-in for the fold's own PolicyShape, carrying the five path-valued slots §8 defines and nothing else.",
+  "epistemicScope": {
+    "claims": [
+      "signed by author",
+      "matches schema"
+    ],
+    "doesNotClaim": [
+      "anything else"
+    ]
+  },
+  "group": "gateway.r5e.io",
+  "kind": "PolicyShape",
+  "naming": {
+    "mode": "caller"
+  },
+  "predicates": [],
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "context": {
+        "type": "object"
+      },
+      "description": {
+        "type": "string"
+      },
+      "resourceId": {
+        "type": "string"
+      },
+      "resourceType": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "action",
+      "resourceType",
+      "resourceId"
+    ]
+  },
+  "scopeDefaulted": true,
+  "substrate": "resource",
+  "version": "v1alpha1"
+}

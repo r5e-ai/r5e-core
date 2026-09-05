@@ -1,0 +1,5 @@
+A bundle somebody edited by hand: one line of `log.jsonl` is not JSON. It
+proves the two halves of §4.1's totality — the malformed line becomes a
+placeholder with no `seq`, no `prev` and no `hash`, and it costs exactly one
+position rather than cascading a seq-contiguity finding onto every event
+after it.

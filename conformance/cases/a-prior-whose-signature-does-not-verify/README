@@ -1,0 +1,5 @@
+A prior export whose own checkpoint signature does not verify. Its claim is
+therefore not worth checking consistency against — an unsigned claim about an
+earlier tree is a claim anybody could have written — so the run reports that and
+makes no proof. The bundle under examination is untouched and reports nothing
+else: a bad prior is a fact about the prior.

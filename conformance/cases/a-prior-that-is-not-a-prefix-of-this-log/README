@@ -1,0 +1,6 @@
+A prior export from a **different chain** — a bootstrap bundle offered as the
+earlier state of a working one. Its tree is smaller, its signature is good, and
+its root is not the root of this log's first ten leaves, so the consistency proof
+fails and the report says what failing means: the log that checkpoint attested is
+not a prefix of this one — a rewrite, a truncation, or a split view. It is the
+finding the whole `--prior` flag exists for.

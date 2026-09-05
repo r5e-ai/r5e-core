@@ -1,0 +1,1 @@
+recurse_verify: key:ed25519:sha256:aa is pinned twice; a key is pinned once or not at all

@@ -1,0 +1,5 @@
+Source: the kernel conformance vector
+`test/vectors/identity/authority/a-self-issued-badge`. §1/§5: issuer and
+subject may be the same key — both signatures from one key. A self-issued
+Badge is a real act: it is how a key says which of its acts are done in
+which capacity, and the record shows the issuer and the subject are one.

@@ -1,0 +1,5 @@
+Source: the kernel conformance vector
+`test/vectors/identity/verifier/a-trust-file-pins-the-root`. §9, the trust
+file's working half: the same pin through `--trust-file` rather than
+`--trust`, so the door a reader actually uses is the door a vector
+exercises.

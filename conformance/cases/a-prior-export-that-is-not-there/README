@@ -1,0 +1,4 @@
+`--prior` pointing at a path with no readable manifest. It is a **finding**,
+not unusable input: a reader who names a prior export this run could not use
+has still been told something about the bundle, and a refusal would tell
+them nothing. Exit 1.

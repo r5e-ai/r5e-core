@@ -1,0 +1,5 @@
+A log line that is not JSON and is longer than 80 bytes of multi-byte text. §1.1
+turns it into a placeholder carrying its first 80 **bytes**, cut back to the last
+whole character — and the placeholder is inside the recomputed hash, so "80 of
+what" is an observable rule rather than a diagnostic detail. Bytes rather than
+characters because the count has to mean the same thing in every language.

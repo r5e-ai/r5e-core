@@ -1,0 +1,4 @@
+Source: the kernel conformance vector
+`test/vectors/manifest/sorted-by-pointer`. The manifest is sorted by
+pointer, not by the order the walker met the refs — one spec, one manifest,
+whatever a JSON object's key order happened to be.

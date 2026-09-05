@@ -1,0 +1,4 @@
+--trust
+key:ed25519:sha256:aa
+--trust
+key:ed25519:sha256:aa=labelled

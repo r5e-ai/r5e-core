@@ -1,0 +1,6 @@
+Source: the kernel conformance vector `test/vectors/derivedFrom/unbacked`.
+§5, amendment C8: the bytes are in this deployment's CAS and nobody admitted
+them, so the envelope cites something the record does not carry. Denied at
+resolve, where every other bytes citation is checked, and the reason names
+the envelope rather than a JSON pointer because that is where it was read
+from.

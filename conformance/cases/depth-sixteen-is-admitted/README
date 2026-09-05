@@ -1,0 +1,5 @@
+Source: the kernel conformance vector
+`test/vectors/identity/issuance/depth-sixteen-is-admitted`. §5:
+`parent.depth + 1 ≤ 16`. The sixteenth link is the last one admissible, and
+its recorded `depth` is what makes the cap checkable by a reader rather than
+only by the kernel that enforced it.

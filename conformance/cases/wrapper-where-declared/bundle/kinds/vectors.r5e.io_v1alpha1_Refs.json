@@ -1,0 +1,44 @@
+{
+  "epistemicScope": {
+    "claims": [
+      "signed by author",
+      "matches schema"
+    ],
+    "doesNotClaim": [
+      "anything else"
+    ]
+  },
+  "group": "vectors.r5e.io",
+  "kind": "Refs",
+  "naming": {
+    "mode": "caller"
+  },
+  "predicates": [],
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "blob": {
+        "ref": {
+          "bytes": true
+        },
+        "type": "ref"
+      },
+      "open": {
+        "type": "object"
+      },
+      "plain": {
+        "type": "string"
+      },
+      "target": {
+        "ref": {
+          "kind": "vectors.r5e.io/v1alpha1/Refs"
+        },
+        "type": "ref"
+      }
+    },
+    "required": []
+  },
+  "scopeDefaulted": true,
+  "substrate": "resource",
+  "version": "v1alpha1"
+}

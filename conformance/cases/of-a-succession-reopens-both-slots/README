@@ -1,0 +1,7 @@
+Source: the kernel conformance vector
+`test/vectors/identity/revocation/of-a-succession-reopens-both-slots`. §0:
+revoking a Succession removes its edge for every seq after the Revocation's
+and **both** endpoints' slots reopen — the predecessor may name another
+successor. The verifier prints `contested-succession` where it sees this;
+the kernel does not refuse it, because a stolen key and its rightful holder
+both leave a record and the record is what the endorsers read.

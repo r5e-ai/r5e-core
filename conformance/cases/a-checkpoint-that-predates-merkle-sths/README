@@ -1,0 +1,5 @@
+A **signed** checkpoint of the older shape: a chain head and a seq, with no
+`treeSize` and no `merkleRoot`. The signature verifies and the head matches, and
+the report degrades honestly rather than silently — it says that inclusion and
+consistency are not checkable from this bundle, which is true and is the whole
+difference between this and the STH shape.

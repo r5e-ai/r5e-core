@@ -1,0 +1,30 @@
+{
+  "description": "line one\nline two",
+  "epistemicScope": {
+    "claims": [
+      "signed by author",
+      "matches schema"
+    ],
+    "doesNotClaim": [
+      "anything else"
+    ]
+  },
+  "group": "vectors.r5e.io",
+  "kind": "K",
+  "naming": {
+    "mode": "caller"
+  },
+  "predicates": [],
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "a": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "scopeDefaulted": true,
+  "substrate": "resource",
+  "version": "v1alpha1"
+}

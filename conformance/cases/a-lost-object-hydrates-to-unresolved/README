@@ -1,0 +1,5 @@
+Source: the kernel conformance vector
+`test/vectors/hydration/a-lost-object-hydrates-to-unresolved`. The object
+resolved at admission and is gone now. The view says so where the value
+would have been, rather than dropping the citation and reading as if nothing
+were missing.

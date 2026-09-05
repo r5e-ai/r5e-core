@@ -1,0 +1,6 @@
+Three things wrong at once — a duplicate pin, a posture that is not a posture,
+and a directory that is not a bundle — and only one of them is reported. §9.4
+fixes the order: the command line is parsed, then the pins are loaded, then the
+bundle is opened, then the posture is read. So the duplicate pin wins, and the
+bundle is never even looked at. A verifier that reported the posture here would
+be answering a question the reader had not got to yet.

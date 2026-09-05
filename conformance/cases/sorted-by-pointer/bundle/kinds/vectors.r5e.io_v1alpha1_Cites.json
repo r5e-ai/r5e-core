@@ -1,0 +1,75 @@
+{
+  "description": "Cites one of each ref class, so one Kind exercises all three.",
+  "epistemicScope": {
+    "claims": [
+      "signed by author",
+      "matches schema"
+    ],
+    "doesNotClaim": [
+      "anything else"
+    ]
+  },
+  "group": "vectors.r5e.io",
+  "kind": "Cites",
+  "naming": {
+    "mode": "caller"
+  },
+  "predicates": [],
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "anyCall": {
+        "ref": {
+          "event": "vectors.r5e.io/v1alpha1/Anchor",
+          "outcome": "any"
+        },
+        "type": "ref"
+      },
+      "blob": {
+        "ref": {
+          "bytes": true
+        },
+        "type": "ref"
+      },
+      "call": {
+        "ref": {
+          "event": "vectors.r5e.io/v1alpha1/Anchor",
+          "outcome": "admitted"
+        },
+        "type": "ref"
+      },
+      "calls": {
+        "items": {
+          "ref": {
+            "event": "vectors.r5e.io/v1alpha1/Anchor",
+            "outcome": "any"
+          },
+          "type": "ref"
+        },
+        "type": "array"
+      },
+      "doc": {
+        "ref": {
+          "bytes": true,
+          "json": {
+            "type": "object"
+          }
+        },
+        "type": "ref"
+      },
+      "label": {
+        "type": "string"
+      },
+      "target": {
+        "ref": {
+          "kind": "vectors.r5e.io/v1alpha1/Target"
+        },
+        "type": "ref"
+      }
+    },
+    "required": []
+  },
+  "scopeDefaulted": true,
+  "substrate": "resource",
+  "version": "v1alpha1"
+}

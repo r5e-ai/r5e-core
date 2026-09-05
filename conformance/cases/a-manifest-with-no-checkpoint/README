@@ -1,0 +1,5 @@
+A manifest that is present and readable and carries no checkpoint at all —
+distinct from a missing manifest (`a-bundle-with-no-manifest`) and from the
+older placeholder shape (`an-unsigned-placeholder-checkpoint`). Three ways for
+a bundle to attest nothing about its head, three sentences, because a reader
+chasing the gap needs to know which one they are looking at.

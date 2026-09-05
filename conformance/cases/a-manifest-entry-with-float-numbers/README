@@ -1,0 +1,7 @@
+Three of a resolution manifest's numbers replaced by floats — one per ref class,
+so three findings quote one back. Canonical JSON admits no floats (§2.1), so
+these values are outside the protocol's number space and there is no canonical
+decimal for them: §2.6 spells such a value as its IEEE-754 binary64 bit pattern,
+which is the same sixteen characters in every language. Shortest-round-trip
+decimal is not — the digits agree everywhere and the exponent formatting does
+not, which is exactly the kind of disagreement this kit exists to prevent.

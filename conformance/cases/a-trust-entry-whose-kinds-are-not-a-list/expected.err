@@ -1,0 +1,1 @@
+recurse_verify: a trust entry's "kinds" must be an array of group/version/Kind

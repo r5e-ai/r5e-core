@@ -1,0 +1,40 @@
+{
+  "checkpoint": {
+    "checkpoint": {
+      "root": "sha256:b80209989c310b150b728c1d2bbfd7207c064d2ff64e6833f769e05b3ffc52a9",
+      "seq": 10
+    },
+    "envelope": {
+      "payload": "eyJyb290Ijoic2hhMjU2OmI4MDIwOTk4OWMzMTBiMTUwYjcyOGMxZDJiYmZkNzIwN2MwNjRkMmZmNjRlNjgzM2Y3NjllMDViM2ZmYzUyYTkiLCJzZXEiOjEwfQ==",
+      "payloadType": "application/vnd.r5e.checkpoint+json",
+      "signatures": [
+        {
+          "keyid": "sha256:6b567204a1aa9f9440eb619996e3f9317cad5df75bc0cb4c943f94644350897f",
+          "sig": "H/t9v7nYaDrWHndhXG5hWhDCJYO8no53m0Ex+GKXcQSmM5wNPT6L15crIZCrTocJ+eHuUU2BEmPb047yKQ5wAQ=="
+        }
+      ]
+    },
+    "keyId": "sha256:6b567204a1aa9f9440eb619996e3f9317cad5df75bc0cb4c943f94644350897f"
+  },
+  "derivedObjects": [],
+  "events": 10,
+  "exportedAt": "2026-09-02T22:16:48Z",
+  "kinds": [
+    "core.r5e.io/v1/Badge",
+    "core.r5e.io/v1/CasExpired",
+    "core.r5e.io/v1/CasObject",
+    "core.r5e.io/v1/Deployment",
+    "core.r5e.io/v1/Endorsement",
+    "core.r5e.io/v1/KindDefinition",
+    "core.r5e.io/v1/Principal",
+    "core.r5e.io/v1/Revocation",
+    "core.r5e.io/v1/Succession"
+  ],
+  "missingObjects": [],
+  "objects": 10,
+  "signer": {
+    "algorithm": "ed25519",
+    "keyId": "sha256:6b567204a1aa9f9440eb619996e3f9317cad5df75bc0cb4c943f94644350897f",
+    "publicKey": "+Df/DzTa5MKS/ukyH5coUx9PLe6+Sf9yhx+qHYHN8SY="
+  }
+}

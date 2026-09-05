@@ -1,0 +1,3 @@
+Unusable input (exit 2): a `--trust-file` whose contents are not JSON. The refusal is decided before the bundle is
+opened, which is why this case ships a bundle directory that is not a bundle —
+a case that shipped a real one would be saying the opposite.

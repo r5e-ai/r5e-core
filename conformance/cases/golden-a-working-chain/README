@@ -1,0 +1,6 @@
+A chain that does something: a Principal, an Endorsement chain of depth 2, a
+self-issued Badge, a Succession, a Revocation, a denial, a CasObject and the
+sweeper's CasExpired, and a Deployment declaration. Its whole report is
+frozen and reviewed on the producing side. It is the case that exercises the
+`endorsements:` and `cas:` lines together, with the reader supplying both a
+posture and a pin.

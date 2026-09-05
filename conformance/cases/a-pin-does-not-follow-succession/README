@@ -1,0 +1,8 @@
+Source: the kernel conformance vector
+`test/vectors/identity/verifier/a-pin-does-not-follow-succession`. §9: pins
+never follow succession. The root of this chain is the node key, and the
+node key is then succeeded on the very bundle being read — so a reader who
+pinned the root has *not* thereby pinned its successor, and the report says
+so in the contract's own words. The direction is the conservative one:
+letting a bundle extend the reader's trust set is the one move a reader
+cannot audit.

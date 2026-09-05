@@ -1,0 +1,3 @@
+A directory with a manifest and no `log.jsonl`. Unusable input (exit 2): the
+log is the one required file, and a verifier that reported on the rest would
+be reporting on nothing.

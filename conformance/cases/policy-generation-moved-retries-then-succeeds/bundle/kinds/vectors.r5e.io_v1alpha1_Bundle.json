@@ -1,0 +1,33 @@
+{
+  "description": "A PolicyBundle-shaped resource: one name, superseded in place.",
+  "epistemicScope": {
+    "claims": [
+      "signed by author",
+      "matches schema"
+    ],
+    "doesNotClaim": [
+      "anything else"
+    ]
+  },
+  "group": "vectors.r5e.io",
+  "kind": "Bundle",
+  "naming": {
+    "mode": "literal",
+    "value": "active"
+  },
+  "predicates": [],
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "rule": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "rule"
+    ]
+  },
+  "scopeDefaulted": true,
+  "substrate": "resource",
+  "version": "v1alpha1"
+}

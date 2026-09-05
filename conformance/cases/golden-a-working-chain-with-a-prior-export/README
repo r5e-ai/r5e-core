@@ -1,0 +1,11 @@
+Source: the kernel conformance vector
+`test/vectors/identity/verifier/golden-a-working-chain`. §9's second golden
+report: a **working** chain — a Principal, an Endorsement chain of depth 2,
+a self-issued Badge, a Succession, a Revocation, a denial, a CasObject and
+the CasExpired the sweeper writes for it, and a Deployment. Every number on
+the report is a fact about those acts, and the report is read line by line
+in the implementation notes. Keys and clock are fixed for the same reason as
+the bootstrap report. Verified here against an earlier export of the same
+chain — the bundle as it stood before the act under test landed — so the RFC
+9162 consistency proof is exercised rather than the not-checked line that
+stands in for it.

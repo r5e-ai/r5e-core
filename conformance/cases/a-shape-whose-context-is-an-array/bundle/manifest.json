@@ -1,0 +1,43 @@
+{
+  "checkpoint": {
+    "checkpoint": {
+      "chainHead": "sha256:7baf52451125cecb82d049a1e94155c9cd3957e289d5d2562967cf4f33e7921f",
+      "merkleRoot": "d8db45ffb606d8c35c81882a5d5264ef266a6491217f7be35a16ff5f88c8bfd5",
+      "treeSize": 12,
+      "ts": "2026-09-02T22:17:01Z"
+    },
+    "envelope": {
+      "payload": "eyJjaGFpbkhlYWQiOiJzaGEyNTY6N2JhZjUyNDUxMTI1Y2VjYjgyZDA0OWExZTk0MTU1YzljZDM5NTdlMjg5ZDVkMjU2Mjk2N2NmNGYzM2U3OTIxZiIsIm1lcmtsZVJvb3QiOiJkOGRiNDVmZmI2MDZkOGMzNWM4MTg4MmE1ZDUyNjRlZjI2NmE2NDkxMjE3ZjdiZTM1YTE2ZmY1Zjg4YzhiZmQ1IiwidHJlZVNpemUiOjEyLCJ0cyI6IjIwMjYtMDktMDJUMjI6MTc6MDFaIn0=",
+      "payloadType": "application/vnd.r5e.checkpoint+json",
+      "signatures": [
+        {
+          "keyid": "sha256:6b567204a1aa9f9440eb619996e3f9317cad5df75bc0cb4c943f94644350897f",
+          "sig": "yZeBEkr6dzLfB5u1opKHkiXmaax4DBzudComNzvcDvvv2QTkl1IydM4YillVUIBZcSOzE/uQ8Kgy4d7g1gwBCA=="
+        }
+      ]
+    },
+    "keyId": "sha256:6b567204a1aa9f9440eb619996e3f9317cad5df75bc0cb4c943f94644350897f"
+  },
+  "derivedObjects": [],
+  "events": 12,
+  "exportedAt": "2026-09-02T22:17:01Z",
+  "kinds": [
+    "core.r5e.io/v1/Badge",
+    "core.r5e.io/v1/CasExpired",
+    "core.r5e.io/v1/CasObject",
+    "core.r5e.io/v1/Deployment",
+    "core.r5e.io/v1/Endorsement",
+    "core.r5e.io/v1/KindDefinition",
+    "core.r5e.io/v1/Principal",
+    "core.r5e.io/v1/Revocation",
+    "core.r5e.io/v1/Succession",
+    "gateway.r5e.io/v1alpha1/PolicyShape"
+  ],
+  "missingObjects": [],
+  "objects": 12,
+  "signer": {
+    "algorithm": "ed25519",
+    "keyId": "sha256:6b567204a1aa9f9440eb619996e3f9317cad5df75bc0cb4c943f94644350897f",
+    "publicKey": "+Df/DzTa5MKS/ukyH5coUx9PLe6+Sf9yhx+qHYHN8SY="
+  }
+}

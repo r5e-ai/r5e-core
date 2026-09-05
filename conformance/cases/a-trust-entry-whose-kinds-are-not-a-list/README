@@ -1,0 +1,3 @@
+Unusable input (exit 2): a pin whose `kinds` is one Kind rather than a list of them — the one place the closed schema constrains a value's *type* and not only its name. The refusal is decided before the bundle is
+opened, which is why this case ships a bundle directory that is not a bundle —
+a case that shipped a real one would be saying the opposite.

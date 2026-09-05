@@ -1,0 +1,5 @@
+The `--trust KEY=LABEL` flag's working half: the same working chain as the
+golden case, with the node key pinned on the command line rather than
+through a file. It fixes the split on the first `=`, and it fixes what a pin
+changes in a report — the `endorsements:` line's resolved count, and the
+checkpoint-key not-checked line's one word.

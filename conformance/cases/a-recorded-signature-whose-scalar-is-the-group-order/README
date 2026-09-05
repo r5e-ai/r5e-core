@@ -1,0 +1,11 @@
+A recorded envelope carrying a signature whose scalar half is exactly L, the
+group order. §2.4 refuses it in a pre-check, before any curve arithmetic, and
+the report says only that the signature does not verify — the profile
+deliberately makes a refused encoding indistinguishable from a bad signature,
+because neither is a valid signature.
+
+What this case pins is that the pre-check is *made*. Unlike
+`a-recorded-key-of-small-order` it does not prove that a verifier skipping it
+would have accepted: OpenSSL refuses S >= L on its own, so a library-backed
+verifier that omitted the check would print the same line anyway. Debt #51
+carries it.

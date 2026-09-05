@@ -1,0 +1,5 @@
+Source: the kernel conformance vector
+`test/vectors/identity/verifier/badge-only-keys-are-counted-and-not-flagged-under-house`.
+§9, the other half: the same chain under `--posture house` prints the count
+and reports nothing. The posture is the reader's; the deployment's own
+`Deployment` declaration is printed beside it and decides nothing.

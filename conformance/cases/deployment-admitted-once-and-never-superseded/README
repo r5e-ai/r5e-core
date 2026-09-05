@@ -1,0 +1,4 @@
+Source: the kernel conformance vector
+`test/vectors/identity/naming/deployment-admitted-once-and-never-superseded`.
+§4/KS-4: the node key declares once. `readmitBy: none` means the record of
+what this deployment said it was cannot be quietly rewritten later.

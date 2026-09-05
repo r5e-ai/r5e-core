@@ -1,0 +1,5 @@
+The placeholder shape a pre-checkpoint export wrote: a `root` and a `seq`, and no
+envelope. There is nothing to verify a signature against, so the report says the
+chain's integrity rests on the bundle's own contents alone. The shape is
+recognised rather than treated as a missing checkpoint, because "this export
+predates signed heads" and "this export has no head" are different sentences.

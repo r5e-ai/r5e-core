@@ -1,0 +1,2 @@
+`--trust` with an empty value. Unusable input (exit 2), parsed before the
+bundle is opened — which is why this case's bundle is never read.

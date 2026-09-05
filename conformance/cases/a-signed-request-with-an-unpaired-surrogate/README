@@ -1,0 +1,6 @@
+A request that is **validly signed** and not canonically encoded: it carries
+an unpaired high surrogate escape. The signature verifies — a forging node re-signed the bytes it wrote —
+so the signature check passes and §2.1's parser is the thing that refuses,
+which is why §4.6.1 decodes the request with that parser and not with an
+ordinary JSON reader. Every §2.1 input refusal reaches the same finding, so
+the kit carries four of them rather than one, to fix that they all do.

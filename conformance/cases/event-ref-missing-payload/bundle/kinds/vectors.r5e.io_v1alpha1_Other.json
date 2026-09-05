@@ -1,0 +1,31 @@
+{
+  "epistemicScope": {
+    "claims": [
+      "signed by author",
+      "matches schema"
+    ],
+    "doesNotClaim": [
+      "anything else"
+    ]
+  },
+  "group": "vectors.r5e.io",
+  "kind": "Other",
+  "naming": {
+    "mode": "content"
+  },
+  "predicates": [],
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "tag": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "tag"
+    ]
+  },
+  "scopeDefaulted": true,
+  "substrate": "event",
+  "version": "v1alpha1"
+}

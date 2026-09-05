@@ -1,0 +1,5 @@
+A pin with a term that contains the citing event's `ts`. §9.3 makes a pin admit
+a chain only if all three hold — the root actor is the pinned key, the act's
+Kind is covered, and the citing event's timestamp is inside the pin's term — and
+this is the case where the third one holds. The `endorsements:` line's resolved
+count and the checkpoint-key not-checked line's one word are what move.

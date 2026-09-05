@@ -1,0 +1,5 @@
+The next step down §9.4's order: the pins are fine, so the bundle is opened, and
+there is no `log.jsonl` — which is reported instead of the bad `--posture`. The
+posture is the last thing checked because it is a question **about the bundle**
+(does this one carry an admitted Badge?), and there is no bundle here to ask it
+of.

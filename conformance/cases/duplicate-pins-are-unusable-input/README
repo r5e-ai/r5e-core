@@ -1,0 +1,5 @@
+Source: the kernel conformance vector
+`test/vectors/identity/verifier/duplicate-pins-are-unusable-input`. §9: two
+pins for one key is a reader who has not decided, and the tool refuses
+rather than merging them — exit 2, unusable input, before any bundle is
+read.

@@ -1,0 +1,17 @@
+A recorded envelope carrying a public key whose y is 2^255 - 1, which is not
+below p = 2^255 - 19. §2.4 refuses the encoding in a pre-check, before any
+curve arithmetic, and the report says only that the signature does not
+verify — the profile deliberately makes a refused encoding indistinguishable
+from a bad signature, because neither is a valid signature.
+
+What this case pins is that the pre-check is *made*. Unlike
+`a-recorded-key-of-small-order` it does not prove that a verifier skipping it
+would have accepted: a non-canonical encoding is y - p in 0..18, and every
+point down there is either small-order already or one whose private key nobody
+can produce, so there is no accepting signature to build. Debt #51 carries it.
+
+The fixture now derives its signer key id from these exact key bytes and
+binds the recorded and signed actor to that id. Its former node-key label
+would otherwise fail the key-id check before reaching the curve profile.
+The log and checkpoint were rebuilt using the public golden test key; see
+conformance/build/release_safety.exs.

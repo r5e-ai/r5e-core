@@ -1,0 +1,21 @@
+Source: the kernel conformance vector
+`test/vectors/identity/verifier/a-legacy-chain-prints-the-two-identity-not-checked-lines`.
+§9/§10: `U` counts payloads carrying **no `identity` field at all** — the
+legacy definition, and the only one. This chain boots over a pre-011 log, so
+its first two events are unsigned, `U > 0`, and the two identity not-checked
+lines print. Everything the transition itself wrote is signed, which is why
+`S` is below `T` rather than zero.
+
+Re-recorded 2026-09-05 (RC fix pass 1). The first legacy not-checked line
+used to read `admissions are not yet signed: this bundle carries payloads
+admitted before spec 011, and nothing about those acts is proven by
+signature`. That asserted a provenance no run can check: `U` counts the
+absence of the `identity` member and nothing else (spec/07 §5), so a payload
+admitted before signatures existed and one whose `identity` a producer
+deleted are the same observation to this verifier — and a producer who
+stripped the member from a re-signed admission was handed a report that
+explained the absence away for them. The line now states the absence and
+carries the clause the denial disclosure already had (§4.6.1a): absence does
+not establish whether these records predate signatures or omitted them. The
+old text was wrong about what the run had established, not about this
+bundle; findings, counts and exit status are unchanged.

@@ -1,0 +1,3 @@
+`--prior` pointing at a later export of the same chain, so the prior tree is
+bigger than this one. The bundle cannot extend that checkpoint and says so;
+nothing about the bundle itself is wrong.

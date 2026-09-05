@@ -1,0 +1,7 @@
+The one non-canonical form that is **not** a parse error, and it is worth its own
+case for exactly that reason. `\n` is legal JSON *input* — §2.1's parser accepts
+it and decodes it to a newline — and it is only the *encoder* that never emits
+it. So the request decodes, and what catches the rewrite is the projection
+invariant: the decoded nonce now begins with a newline and the recorded one does
+not. A verifier that refused the short escape outright would print a different
+finding from this one.

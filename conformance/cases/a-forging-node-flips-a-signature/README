@@ -1,0 +1,7 @@
+A **forging node**: one bit of a recorded signature was flipped, the payload
+re-addressed, the chain relinked and the checkpoint re-signed with the node key.
+Everything hangs together except the signature itself, so this is the case that
+reaches a `signature:` finding and nothing else — which is what that finding is
+for. Compare `a-tampered-signature-is-a-signature-finding`, where the same edit
+is written over the old file: there the payload stops hashing to its address, is
+not read at all (spec/07 §1.6), and the report says so instead.

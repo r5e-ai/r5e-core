@@ -1,0 +1,6 @@
+The bootstrap chain with CRLF line endings. §1.1 splits on `\n` and nothing
+else, so every line keeps a trailing `\r` — which JSON treats as whitespace
+after the value, so every event still parses and every hash still recomputes.
+The output is byte-identical to `golden-a-fresh-bootstrap-chain`. It is here
+because "split on newline" is the kind of sentence two implementations quietly
+read two ways, and a case is cheaper than an argument.

@@ -1,0 +1,4 @@
+A properly signed checkpoint whose claim is neither the STH shape nor the older
+chain-head one. The signature is good and the claim is unreadable, and the
+report says exactly that rather than guessing at a field. It is the third arm
+of §4.2's dispatch, and the one a future claim shape would land in first.

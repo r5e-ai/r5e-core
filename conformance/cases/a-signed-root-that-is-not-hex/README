@@ -1,0 +1,6 @@
+A signed STH whose `merkleRoot` is not sixty-four hex characters, re-signed so
+the signature is good and only the claim is malformed. The tree is not rebuilt
+against a root that cannot be a root, and the report says that rather than
+reporting a mismatch — "the attested root is not well formed" and "the attested
+root is not this tree's" are different findings and a reader acts on them
+differently.

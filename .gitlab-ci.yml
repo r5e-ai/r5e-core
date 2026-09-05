@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: Apache-2.0
+# GitLab CI/CD pipeline for r5e-core.
+#
+# Two gates, and nothing else yet. `r5e-enterprise/.gitlab-ci.yml` is the
+# authoritative gate set for the release as a whole; this file gates the
+# protocol repository on its own.
+#
+# Runner selection is a variable so the same pipeline runs on the project's
+# self-hosted runners (the default) or, for a staging mirror, on GitLab's
+# shared runners — set R5E_RUNNER_TAG_CI to a shared-runner tag such as
+# saas-linux-medium-amd64. Same convention as the enterprise pipeline.
+variables:
+  R5E_RUNNER_TAG_CI: ci
+
+stages:
+  - check
+
+# The first gate of every merge-request pipeline: provenance before anything
+# else is spent on the change. DCO only. r5e-core is Apache-2.0 and takes no
+# contributor licence agreement, now or later, so R5E_REQUIRE_CLA stays off
+# here and there is no CLA.md in this repository to check against.
+contribution:signing:
+  stage: check
+  image: hexpm/elixir:1.19.5-erlang-28.5-debian-bookworm-20260421
+  tags:
+    - $R5E_RUNNER_TAG_CI
+  timeout: 5m
+  interruptible: true
+  needs: []
+  variables:
+    # The check walks the whole merge-request range, so a shallow clone would
+    # make it pass by seeing nothing.
+    GIT_DEPTH: 0
+    R5E_REQUIRE_CLA: "0"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - when: never
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends git perl ca-certificates
+  script:
+    - test/check-contribution-signing_test.sh
+    - scripts/check-contribution-signing.sh
+
+test:
+  stage: check
+  image: hexpm/elixir:1.19.5-erlang-28.5-debian-bookworm-20260421
+  tags:
+    - $R5E_RUNNER_TAG_CI
+  timeout: 30m
+  interruptible: true
+  needs: []
+  variables:
+    MIX_ENV: test
+    MIX_HOME: "$CI_PROJECT_DIR/.cache/mix"
+    HEX_HOME: "$CI_PROJECT_DIR/.cache/hex"
+    REBAR_CACHE_DIR: "$CI_PROJECT_DIR/.cache/rebar3"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "main" || $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"'
+    - when: never
+  cache:
+    key: "core-${CI_RUNNER_EXECUTABLE_ARCH}-otp28-elixir1.19"
+    paths:
+      - .cache/
+      - verifier/deps/
+      - verifier/_build/
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends git ca-certificates
+    - mkdir -p "$MIX_HOME" "$HEX_HOME" "$REBAR_CACHE_DIR"
+    - mix local.hex --force
+    - mix local.rebar --force
+  script:
+    # `mix conformance` builds the escript and runs it against every case in
+    # `conformance/cases/`, comparing stdout byte for byte and the exit status
+    # exactly. The reference must pass its own kit.
+    - cd verifier && mix deps.get && mix test && mix conformance

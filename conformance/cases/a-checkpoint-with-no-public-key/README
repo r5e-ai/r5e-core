@@ -1,0 +1,6 @@
+A signed checkpoint whose bundle carries no key to check it with. The signature
+is not wrong; it is not checkable **offline**, which is the only way this tool
+checks anything, and the report says which of the two it is. It also fixes the
+downstream consequence: with no bundled key there is no node key id to compare a
+pin against, so the checkpoint-key not-checked line reads "self-declared" however
+many keys the reader pinned.

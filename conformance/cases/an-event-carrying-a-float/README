@@ -1,0 +1,4 @@
+A bundle somebody edited by hand: an event's `seq` is `1.5`. Canonical JSON
+has no encoding for a float, so the event has no recomputable hash — it
+prints `(absent)` and the run continues. A verifier that stopped here would
+have told the reader nothing about the bundle, which §10 forbids.
