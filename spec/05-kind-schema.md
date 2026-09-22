@@ -504,6 +504,19 @@ When that block carries `upstreamPolicy`, the invariant and evidence-presence
 checks also apply independently to the upstream block and its own evaluation
 record, recursively (spec/07 §4.7.1).
 
+A composing layer that stops on an upstream refusal records `evaluated: false`
+and `reason: "upstreamRefused"`, copies the upstream decision, and nests the
+unchanged upstream block under `upstreamPolicy`. Its own `bundle` and
+`evaluation` are null and `matched` is empty: it did not evaluate a local
+policy. Its `bundleRef` may identify the layer's policy slot without claiming
+that a bundle was read. The wrapper retains the upstream generations and
+derived objects. A null-bundle denial with these markers is examinable only
+when each intervening wrapper records the same denial and the nested chain
+ends in an intact policy object and a consistent evaluation record. Missing
+or inconsistent nested evidence remains a finding; the marker alone is not
+proof of a denying rule.
+
+
 **Engine build descriptor** (raw bytes, admitted as a `CasObject` by the
 operator once per build):
 

@@ -1475,7 +1475,8 @@ Define, over `metas` in order:
 * `denials` — the metas with `meta.decision == "deny"`.
 * `errors` — the count with `meta.decision == "error"`.
 * `broken` — the `cited` pairs whose object is not intact in `cas/`.
-* `blind_denials` — the denials with `meta.bundle` absent or `null`.
+* `blind_denials` — the denials with `meta.bundle` absent or `null`,
+  excluding the evidence-backed unevaluated wrappers defined in §4.7.1.
 * `unexaminable` — the denials that are blind **or** whose seq is in
   `broken`.
 * `absent_objects` — for each meta in order, and for `source`, `shape`,
@@ -1584,6 +1585,25 @@ Repeat for upstream members at the next level with prefixes
 `upstream policy[2]:`, and so on until no members remain. JSON has no
 cycles, so this walk terminates. Each level has separate receipt and
 evaluation counts; root receipt counts are never inflated by composition.
+
+An **unevaluated refusal wrapper** has `evaluated: false`,
+`reason: "upstreamRefused"`, `decision: "deny"`, explicit null `bundle` and
+`evaluation`, empty `matched`, and an object `upstreamPolicy` whose decision
+is also `"deny"`. Exclude this wrapper from `blind_denials` only when following
+any similarly marked wrappers reaches an evaluated denial with intact bundle
+and evaluation objects, no absent policy objects, and no evaluation-record
+findings under §4.7. An absent, malformed, allowing, or errored upstream block
+cannot supply denying evidence. All ordinary recursive checks still run.
+
+When a level contains `n > 0` such evidence-backed wrappers, append this
+clause immediately after its denial clause, before its error/evaluation clauses:
+
+```
+; <n> unevaluated refusal wrappers backed by consistent upstream denial evidence
+```
+
+Omit the clause when the count is zero. This reports consistency of the nested
+evidence, not an additional execution or an independently established decision.
 
 This checks the producer's recorded evidence for each layer. It does not
 execute either policy engine or establish that an omitted layer was

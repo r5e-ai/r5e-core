@@ -668,14 +668,29 @@ defmodule RecurseVerify do
     broken =
       for {seq, addr} <- cited, not RecurseVerify.CAS.intact?(cas_root, addr), do: {seq, addr}
 
-    blind_denials = for {seq, meta} <- denials, is_nil(meta["bundle"]), do: {seq, meta}
+    backed_wrappers =
+      for {seq, meta} <- denials,
+          upstream_refusal_evidence?(
+            seq,
+            meta,
+            cas_root,
+            derived_addresses(bundle),
+            kind_spec_addresses(decoded)
+          ),
+          do: seq
+
+    blind_denials =
+      for {seq, meta} <- denials,
+          is_nil(meta["bundle"]) and seq not in backed_wrappers,
+          do: {seq, meta}
+
     broken_seqs = for {seq, _addr} <- broken, do: seq
 
     # A denial whose rule cannot be read from this bundle: none cited, or
     # the cited object absent or altered.
     unexaminable_denials =
       for {seq, meta} <- denials,
-          is_nil(meta["bundle"]) or seq in broken_seqs,
+          (is_nil(meta["bundle"]) and seq not in backed_wrappers) or seq in broken_seqs,
           do: seq
 
     # §8 (KP-3): every other address in a policy block — the policy text
@@ -694,6 +709,7 @@ defmodule RecurseVerify do
         cited_clause(cited, broken) <>
         "; #{bootstrap} allowed with no bundle in force (bootstrap); " <>
         denial_clause(denials, unexaminable_denials) <>
+        wrapper_clause(length(backed_wrappers)) <>
         error_clause(errors) <>
         evaluation_clause(evaluations, evaluation_findings, absent_objects) <>
         " -- the cited object is the policy the gate read, NOT proof that evaluating it yields the recorded decision"
@@ -721,6 +737,41 @@ defmodule RecurseVerify do
       end
     )
   end
+
+  # A wrapper is evidence of a layer's participation, not another Cedar
+  # execution. Exempt its null bundle only with explicit markers and a chain
+  # of matching denials ending in intact, consistent evaluation evidence.
+  # Normal recursive checks still report each nested block independently.
+  defp upstream_refusal_evidence?(seq, meta, cas_root, derived, kind_specs) do
+    case meta do
+      %{
+        "evaluated" => false,
+        "reason" => "upstreamRefused",
+        "decision" => "deny",
+        "bundle" => nil,
+        "evaluation" => nil,
+        "matched" => [],
+        "upstreamPolicy" => %{"decision" => "deny"} = upstream
+      } ->
+        if upstream["evaluated"] == false do
+          upstream_refusal_evidence?(seq, upstream, cas_root, derived, kind_specs)
+        else
+          is_binary(upstream["bundle"]) and is_binary(upstream["evaluation"]) and
+            RecurseVerify.CAS.intact?(cas_root, upstream["bundle"]) and
+            RecurseVerify.CAS.intact?(cas_root, upstream["evaluation"]) and
+            absent_policy_objects([{seq, upstream}], cas_root) == [] and
+            check_evaluation(seq, upstream, cas_root, derived, kind_specs) == []
+        end
+
+      _ ->
+        false
+    end
+  end
+
+  defp wrapper_clause(0), do: ""
+
+  defp wrapper_clause(count),
+    do: "; #{count} unevaluated refusal wrappers backed by consistent upstream denial evidence"
 
   # The engine's own name, as the receipt spells it. A receipt that names
   # no engine says `unstated`; one that names something that is not a
