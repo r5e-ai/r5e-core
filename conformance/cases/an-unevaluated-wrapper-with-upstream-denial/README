@@ -1,0 +1,3 @@
+Synthetic evidence probe wrapper_valid, built by conformance/build/denial_upstream_cases.exs from public golden fixture keys. The node-owned record and checkpoint are rebuilt. This tests the verifier's signature, copied-field, rejected-input or per-layer evidence checks; it does not claim a policy engine ran or that the kernel would admit these records. Expected output is recorded separately.
+
+Added for core issue #2 and spec/07 §4.7.1. The explicit unevaluated refusal wrapper has matching upstream denial evidence. The report adds the evidence-backed wrapper clause and records no blind-denial finding.

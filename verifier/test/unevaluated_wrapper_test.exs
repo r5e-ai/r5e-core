@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 defmodule RecurseVerify.UnevaluatedWrapperTest do
   use ExUnit.Case, async: true
   alias RecurseVerify.{Canonical, CAS}
@@ -7,6 +8,7 @@ defmodule RecurseVerify.UnevaluatedWrapperTest do
         :valid,
         :nested,
         :no_marker,
+        :unmarked_outer_with_valid_inner,
         :missing_upstream,
         :malformed,
         :allow,
@@ -51,6 +53,12 @@ defmodule RecurseVerify.UnevaluatedWrapperTest do
 
         wrapper = wrap(upstream)
         wrapper = if mode == :nested, do: wrap(wrapper), else: wrapper
+
+        wrapper =
+          if mode == :unmarked_outer_with_valid_inner,
+            do: wrap(wrapper) |> Map.delete("evaluated"),
+            else: wrapper
+
         wrapper = if mode == :no_marker, do: Map.delete(wrapper, "evaluated"), else: wrapper
 
         wrapper =

@@ -1,0 +1,3 @@
+Synthetic evidence probe wrapper_mismatch, built by conformance/build/denial_upstream_cases.exs from public golden fixture keys. The node-owned record and checkpoint are rebuilt. This tests the verifier's signature, copied-field, rejected-input or per-layer evidence checks; it does not claim a policy engine ran or that the kernel would admit these records. Expected output is recorded separately.
+
+Added for core issue #2 and spec/07 §4.7.1. The upstream denial's matched policies disagree with its evaluation record. The expected report retains the outer blind-denial finding and identifies the evidence mismatch.

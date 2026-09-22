@@ -17,6 +17,41 @@ defmodule RecurseVerify.Conformance.DenialAndUpstream do
     ]
   end
 
+  def wrapper_cases do
+    [
+      {"an-unevaluated-wrapper-with-upstream-denial", :wrapper_valid},
+      {"nested-unevaluated-wrappers-with-upstream-denial", :wrapper_nested},
+      {"an-unevaluated-wrapper-with-malformed-upstream", :wrapper_malformed},
+      {"an-unevaluated-wrapper-with-missing-evaluation", :wrapper_missing},
+      {"an-unevaluated-wrapper-with-mismatched-evaluation", :wrapper_mismatch},
+      {"an-unevaluated-wrapper-with-upstream-allow", :wrapper_allow}
+    ]
+  end
+
+  def wrapper_reason(:wrapper_valid),
+    do:
+      "The explicit unevaluated refusal wrapper has matching upstream denial evidence. The report adds the evidence-backed wrapper clause and records no blind-denial finding."
+
+  def wrapper_reason(:wrapper_nested),
+    do:
+      "The nested explicit refusal wrappers lead to matching upstream denial evidence. The report adds the wrapper clause at each unevaluated layer and checks the terminal evaluation separately."
+
+  def wrapper_reason(:wrapper_malformed),
+    do:
+      "The upstream block is not an object. The expected report retains the outer blind-denial finding and identifies the malformed upstream record."
+
+  def wrapper_reason(:wrapper_missing),
+    do:
+      "The upstream denial cites an evaluation record absent from the bundle. The expected report retains the outer blind-denial finding and the missing-evaluation finding."
+
+  def wrapper_reason(:wrapper_mismatch),
+    do:
+      "The upstream denial's matched policies disagree with its evaluation record. The expected report retains the outer blind-denial finding and identifies the evidence mismatch."
+
+  def wrapper_reason(:wrapper_allow),
+    do:
+      "The outer refusal wraps a recorded upstream allowance. The expected report retains the blind-denial finding because allowing evidence cannot explain a denial."
+
   def build(dest, mode)
       when mode in [
              :denied_signature,
@@ -92,9 +127,26 @@ defmodule RecurseVerify.Conformance.DenialAndUpstream do
   end
 
   def build(dest, mode)
-      when mode in [:upstream_ok, :upstream_missing, :upstream_mismatch, :upstream_malformed] do
+      when mode in [
+             :upstream_ok,
+             :upstream_missing,
+             :upstream_mismatch,
+             :upstream_malformed,
+             :wrapper_valid,
+             :wrapper_nested,
+             :wrapper_malformed,
+             :wrapper_missing,
+             :wrapper_mismatch,
+             :wrapper_allow
+           ] do
     source = Path.expand("../cases/golden-a-fresh-bootstrap-chain/bundle", __DIR__)
-    source_bytes = "permit(principal, action, resource);"
+    wrapper? = mode in Enum.map(wrapper_cases(), &elem(&1, 1))
+    decision = if wrapper? and mode != :wrapper_allow, do: "deny", else: "allow"
+
+    source_bytes =
+      if decision == "deny",
+        do: "forbid(principal, action, resource);",
+        else: "permit(principal, action, resource);"
 
     build_bytes =
       Canonical.encode(%{
@@ -123,7 +175,7 @@ defmodule RecurseVerify.Conformance.DenialAndUpstream do
       "bundle" => kind_address,
       "source" => source_addr,
       "shape" => nil,
-      "decision" => "allow",
+      "decision" => decision,
       "matched" => [],
       "requestBytes" => Base.encode64("{}"),
       "entitiesBytes" => Base.encode64("[]"),
@@ -141,16 +193,28 @@ defmodule RecurseVerify.Conformance.DenialAndUpstream do
       |> Map.put("evaluation", evaluation)
 
     upstream =
-      if mode == :upstream_mismatch,
+      if mode in [:upstream_mismatch, :wrapper_mismatch],
         do: Map.put(upstream, "matched", ["invented-policy"]),
         else: upstream
 
-    upstream = if mode == :upstream_malformed, do: "not-an-object", else: upstream
+    upstream =
+      if mode in [:upstream_malformed, :wrapper_malformed], do: "not-an-object", else: upstream
 
     Builder.rewrite_last(source, dest, fn payload ->
-      payload
-      |> put_in(["policy", "upstreamPolicy"], upstream)
-      |> Map.put("derivedObjects", addresses)
+      payload =
+        if wrapper? do
+          wrapper = refusal_wrapper(upstream)
+          wrapper = if mode == :wrapper_nested, do: refusal_wrapper(wrapper), else: wrapper
+
+          payload
+          |> Map.put("policy", wrapper)
+          |> Map.put("outcome", "denied")
+          |> Map.put("reason", "authorize: upstream refused; not evaluated here")
+        else
+          put_in(payload, ["policy", "upstreamPolicy"], upstream)
+        end
+
+      Map.put(payload, "derivedObjects", addresses)
     end)
 
     for {address, bytes} <- [
@@ -159,7 +223,7 @@ defmodule RecurseVerify.Conformance.DenialAndUpstream do
           {evaluation, record_bytes},
           {kind_address, Canonical.encode(kind_payload["spec"])}
         ],
-        not (mode == :upstream_missing and address == evaluation) do
+        not (mode in [:upstream_missing, :wrapper_missing] and address == evaluation) do
       path = Path.join([dest, "cas", CAS.relative_path(address)])
       File.mkdir_p!(Path.dirname(path))
       File.write!(path, bytes)
@@ -171,6 +235,19 @@ defmodule RecurseVerify.Conformance.DenialAndUpstream do
         Enum.uniq(existing ++ addresses)
       end)
     )
+  end
+
+  defp refusal_wrapper(upstream) do
+    %{
+      "engine" => "fixture-wrapper",
+      "decision" => "deny",
+      "bundle" => nil,
+      "evaluation" => nil,
+      "evaluated" => false,
+      "reason" => "upstreamRefused",
+      "matched" => [],
+      "upstreamPolicy" => upstream
+    }
   end
 
   defp update_manifest(dest, fun) do
